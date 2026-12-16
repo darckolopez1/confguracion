@@ -5,14 +5,35 @@
 <title>Configuración</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" id="tc" content="#f2f2f7"><script>(function(){var t=null;try{t=JSON.parse(localStorage.getItem("cfg_v2")).ST.theme}catch(e){}if(t==null)t=matchMedia("(prefers-color-scheme: dark)").matches?1:0;document.documentElement.setAttribute("data-theme",t==1?"dark":"light");var m=document.getElementById("tc");if(m)m.content=t==1?"#000000":"#f2f2f7"})()</script><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><meta name="theme-color" id="tc" content="#f2f2f7"><script>(function(){var t=null;try{var saved=JSON.parse(localStorage.getItem("cfg_v2")||"null");if(saved&&saved.ST&&saved.ST.theme!=null)t=saved.ST.theme}catch(e){}if(t==null)t=matchMedia("(prefers-color-scheme: dark)").matches?1:0;var mode=t==1?"dark":"light";document.documentElement.setAttribute("data-theme",mode);document.documentElement.style.colorScheme=mode;var m=document.getElementById("tc");if(m)m.content=mode==="dark"?"#000000":"#f2f2f7"})()</script><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Configuración">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--sep:rgba(60,60,67,.18);--lb:#000;--sec:rgba(60,60,67,.6);--ter:rgba(60,60,67,.3);--acc:#007aff;--bar:rgba(242,242,247,.8);--track:#e5e5ea;--press:#d1d1d6;--top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--sep:rgba(84,84,88,.6);--lb:#fff;--sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--acc:#0a84ff;--bar:rgba(0,0,0,.7);--track:#2c2c2e;--press:#2c2c2e}}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 :root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--sep:rgba(84,84,88,.6);--lb:#fff;--sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--acc:#0a84ff;--bar:rgba(0,0,0,.7);--track:#2c2c2e;--press:#2c2c2e}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f2f7;--card:#fff;--sep:rgba(60,60,67,.18);--lb:#000;
+  --sec:rgba(60,60,67,.6);--ter:rgba(60,60,67,.3);--acc:#007aff;
+  --bar:rgba(242,242,247,.8);--track:#e5e5ea;--press:#d1d1d6;
+  --glass:rgba(255,255,255,.72);--lv1:#e4dbfb;--lv2:#f4f1fd;
+  --lcard:rgba(255,255,255,.74);--lbar:rgba(238,232,252,.8);--out:#c7c7cc;
+}
+
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#000;--card:#1c1c1e;--sep:rgba(84,84,88,.6);--lb:#fff;
+  --sec:rgba(235,235,245,.6);--ter:rgba(235,235,245,.3);--acc:#0a84ff;
+  --bar:rgba(0,0,0,.7);--track:#2c2c2e;--press:#2c2c2e;
+  --glass:rgba(58,58,60,.7);--lv1:#000;--lv2:#000;
+  --lcard:#1c1c1e;--lbar:rgba(0,0,0,.78);--out:#1a1a1c;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--lb);font:17px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
 #app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
@@ -159,11 +180,11 @@ h1{margin:0 24px 12px;letter-spacing:.4px}
 <body>
 <div id="app"></div>
 <script>
-var D={name:"iPhone",modelName:"iPhone 18 Pro Max",cap:512,ios:"27.3"};var DT=matchMedia("(prefers-color-scheme: dark)").matches?1:0;var DEV={modelNo:"MJW44LL/A",serial:"JQX3QP2FOX",songs:0,videos:"224",photos:"2,135",wifi:"F0:1F:C7:E9:7C:6C"};var MODELNO=DEV.modelNo,SERIAL=DEV.serial;
+var D={name:"iPhone",modelName:"iPhone 18 Pro Max",cap:256,ios:"27.3"};var DT=matchMedia("(prefers-color-scheme: dark)").matches?1:0;var DEV={modelNo:"MJW44LL/A",serial:"JQX3QP2FOX",songs:0,videos:"224",photos:"2,135",wifi:"F0:1F:C7:E9:7C:6C"};var MODELNO=DEV.modelNo,SERIAL=DEV.serial;
 var S=Object.assign({},D),AIR=false,busy=false,stack=[];
 var app=document.getElementById("app");
 var LAB={name:"Nombre",ios:"Versión de iOS"};
-var CAPS=[128,256,512,1024];
+var CAPS=[128,256,1024];
 var capLabel=function(c){return c>=1024?c/1024+" TB":c+" GB"};
 var fmt=function(n){return n.toFixed(2)};
 var CHEV='<svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5"/></svg>';
@@ -190,12 +211,12 @@ hand:'<path d="M12 3l8 3v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6z"/>
 cam:'<rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="3.200"/><path d="M8 7l1.500-2.500h5L16 7"/>',
 batt:'<rect x="3" y="8" width="16" height="8.500" rx="2.500"/><path d="M21 11v3"/><rect class="f" x="5.500" y="10.500" width="7" height="3.500" rx="1"/>'};
 var APL='<path d="M12 8.4c-1-.8-3.600-1-4.800 1.200-1.300 2.300-.3 6 1.300 8 .8 1 1.600 1.600 2.400 1.500.8-.1 1.200-.5 2.200-.5s1.300.5 2.200.5 1.700-.7 2.300-1.600c.7-1 1-1.900 1-2-.1 0-1.900-.7-1.900-2.800 0-1.800 1.400-2.600 1.500-2.700-.9-1.300-2.200-1.400-2.700-1.400-1.200-.1-2.300.7-2.900.7-.6 0-1.600-.7-2.600-.8zM14.700 5.600c.5-.6.8-1.400.7-2.200-.7 0-1.500.5-2 1.100-.4.500-.8 1.300-.7 2.100.8.100 1.500-.4 2-1z"/>';
-var DOT='<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="28" fill="none" stroke="#6cb4ff" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="0.1 8.696"/><g transform="translate(14 14) scale(1.500)" fill="#0a84ff">'+APL+'</g></svg>';
+var DOT='<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="30" fill="#8e8e93" opacity=".18"/><g transform="translate(14 14) scale(1.5)" fill="currentColor">'+APL+'</g></svg>';
 var IM={};
 Object.assign(IC,{cell:'<circle class="f" cx="12" cy="10" r="1.600"/><path d="M12 11.600V20M8.200 6.400a5.400 5.400 0 000 7.200M15.800 6.400a5.400 5.400 0 010 7.200M5.400 4a9 9 0 000 12M18.600 4a9 9 0 010 12"/>',
 link:'<rect x="3" y="4" width="12" height="9" rx="4.500"/><rect x="9" y="11" width="12" height="9" rx="4.500"/>',
 batt:'<rect class="f" x="3" y="7.500" width="17" height="9" rx="3"/><path d="M21.500 11v2"/>',
-gear:'<circle cx="12" cy="12" r="7.400" stroke-dasharray="1.500 1.300" stroke-width="2.500"/><circle cx="12" cy="12" r="5.700"/><path d="M12 12V6.400M12 12l-4.900 2.800M12 12l4.900 2.800"/>',
+gear:'<path d="M19.4 13a7.8 7.8 0 000-2l2-1.5-2-3.4-2.4 1a7.8 7.8 0 00-1.7-1L15 3.5h-4l-.4 2.6a7.8 7.8 0 00-1.7 1l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 000 2l-2 1.5 2 3.4 2.4-1a7.8 7.8 0 001.7 1l.4 2.6h4l.4-2.6a7.8 7.8 0 001.7-1l2.4 1 2-3.4z"/><circle cx="13" cy="12" r="3"/>',
 access:'<circle cx="12" cy="12" r="8.500"/><circle class="f" cx="12" cy="7.600" r="1.300"/><path d="M7.500 10.200l4.500.9 4.500-.9M12 11.100v3.200M12 14.300l-2 3.500M12 14.300l2 3.500"/>',
 half:'<circle cx="12" cy="12" r="8.500"/><path class="f" d="M12 3.500a8.500 8.500 0 010 17z"/>',
 ctrl:'<rect x="4" y="4.500" width="16" height="6.500" rx="3.250"/><rect x="4" y="13" width="16" height="6.500" rx="3.250"/><circle class="f" cx="8" cy="7.750" r="1.900"/><circle class="f" cx="16" cy="16.250" r="1.900"/>',
@@ -247,7 +268,7 @@ G([R(M("AppleCare y garantía","apple","#ff453a"))])+
 G([R(M("AirDrop","airdrop","#0a84ff")),R(M("AirPlay y continuidad","airplay","#0a84ff")),R(M("Imagen dentro de otra (PIP)","pip","#ffffff")),R(M("Captura de pantalla","shot","#a1a1a6")),R(M("CarPlay","carplay","#30d158"))])+
 G([R(M("Actualización en segundo plano","bgu","#a1a1a6")),R(M("Fecha y hora","clock","#0a84ff")),R(M("Teclado","kbd","#a1a1a6")),R(M("Fuentes","font","#ffffff")),R(M("Idioma y región","globe","#0a84ff")),R(M("Diccionario","dict","#a1a1a6"))])+
 G([R(M("Gestión de VPN y dispositivo","hand","#0a84ff"))])+
-G([R(M("Transferir o restablecer el iPhone","xfer","#a1a1a6")),R({l:"Apagar",cls:"blue",nc:1,a:' data-act="off"'})])}},
+G([R(M("Transferir o restablecer el iPhone","xfer","#a1a1a6")),R({l:"Reiniciar",cls:"blue",nc:1,a:' data-act="restart"'}),R({l:"Apagar",cls:"blue",nc:1,a:' data-act="off"'})])}},
 edit:function(k){return {t:LAB[k],h:
 '<div class="card"><div class="edit"><input data-key="'+k+'" value="'+S[k].replace(/"/g,"&quot;")+'" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>'}},
 cap:function(){return {t:"Capacidad",h:G(CAPS.map(function(c){return '<div class="row" data-l="'+capLabel(c)+'" data-pick="'+c+'"><div class="in"><span class="lb">'+capLabel(c)+'</span>'+(S.cap===c?'<svg class="chk" viewBox="0 0 16 16"><path d="M2 8.500l4 4 8-9"/></svg>':"")+'</div></div>'}))+
@@ -352,7 +373,7 @@ var GP={
 "Idioma y región":[g("",vl("Idioma del iPhone","Español"),vl("Región","México")),g("Unidades de medida",rd("un",["Sistema métrico","Imperial"],0)),g("Calendario",rd("cal",["Gregoriano","Budista","Japonés"],0))],
 "Diccionario":[g("Diccionarios descargados",sw("d1","Español",1),sw("d2","English",0),sw("d3","Français",0))],
 "Gestión de VPN y dispositivo":[g("",sw("vpn","VPN",0),vl("Perfiles","Ninguno"),tx("No hay perfiles ni VPN configurados."))],
-"Transferir o restablecer el iPhone":[g("",bt("Restablecer ajustes","rst"),bt("Restablecer datos","rstD"),tx("Restablece los ajustes o los datos guardados en esta app."))],
+"Transferir o restablecer el iPhone":[g("",bt("Restablecer ajustes","rst"),bt("Restablecer datos","rstD"),bt("Reiniciar iPhone","restart"),tx("Estas acciones son simulaciones visuales dentro de esta aplicación; no apagan ni reinician el dispositivo real."))],
 "Información de cobertura":[g("",vl("Estado de cobertura","No verificado")),g("",tx("Consulta la cobertura de tu iPhone y las opciones de AppleCare+."))],
 "SEID":[g("",v2("SEID","04000000000000000001"))],
 "Config. certificados de confianza":[g("Certificados raíz",sw("ct1","Autoridad raíz A",1),sw("ct2","Autoridad raíz B",1))],
@@ -385,21 +406,22 @@ g("Tarjeta SIM física",vl("Red","5G"),vl("Operador","Operador 1.0"),vl("IMEI2",
 g("Tarjeta SIM disponible",vl("IMEI","35 000000 000001 0")),
 g("",ln("Config. certificados de confianza","","generic:Config. certificados de confianza")),
 g("",raw(R({l:"Restablecer valores",cls:"blue",nc:1,a:' data-reset="1"'})))])}};
-function applyST(k){if(k==="theme"){var v=gv("theme",DT)==1?"dark":"light";document.documentElement.setAttribute("data-theme",v);var tc=document.getElementById("tc");if(tc)tc.content=v=="dark"?"#000000":"#f2f2f7"}
+function applyST(k){if(k==="theme"){var v=gv("theme",DT)==1?"dark":"light";var root=document.documentElement;root.setAttribute("data-theme",v);root.style.colorScheme=v;root.style.setProperty("color-scheme",v);var tc=document.getElementById("tc");if(tc)tc.content=v==="dark"?"#000000":"#f2f2f7";document.body.style.backgroundColor=v==="dark"?"#000000":"#f2f2f7";app.style.backgroundColor=v==="dark"?"#000000":"#f2f2f7";app.querySelectorAll(".page").forEach(function(p){p.style.backgroundColor=v==="dark"?"#000000":"#f2f2f7"});}
 if(k==="tsz")app.style.fontSize=gv("tsz",17)+"px";if(k==="bold")app.style.fontWeight=gv("bold",0)?"600":"";
 if(k==="bri"){var b=gv("bri",70);app.style.filter="brightness("+(b>=70?1:.4+.6*b/70)+")"}}
 app.addEventListener("click",function(ev){var t=ev.target.closest("[data-rad],[data-act],[data-seg]");if(!t)return;
 if(t.dataset.rad){var p=t.dataset.rad.split(":");ST[p[0]]=+p[1];applyST(p[0]);return refresh()}
 if(t.dataset.seg){ST.seg=+t.dataset.seg;return refresh()}
 var a=t.dataset.act;
-if(a==="off"){var o=document.createElement("div");o.className="off";o.innerHTML="<div>iPhone apagado<small>Toca la pantalla para encenderlo</small></div>";o.onclick=function(){o.remove()};app.appendChild(o)}
+if(a==="off"||a==="restart"){var o=document.createElement("div");o.className="off";o.innerHTML="<div> iPhone apagado <small>"+(a==="restart"?"Reiniciando…":"Toca la pantalla para encenderlo")+"</small></div>";app.appendChild(o);if(a==="restart"){setTimeout(function(){o.innerHTML="<div style=\"font-size:28px;color:#fff;font-weight:600\"><small>Desliza para continuar</small></div>"},1100);o.onclick=function(){o.remove();refresh()}}else{o.onclick=function(){o.remove()}}}
 if(a==="upd"){ST.updmsg="Buscando actualizaciones…";refresh();setTimeout(function(){ST.updmsg="Tu software está actualizado";refresh()},1400)}
 if(a==="rst"){ST={};["theme","tsz","bold","bri"].forEach(applyST);refresh()}
-if(a==="rstD"){S=Object.assign({},D);refresh()}});
+if(a==="rstD"){S=Object.assign({},D);ST={};AIR=false;["theme","tsz","bold","bri"].forEach(applyST);refresh()}});
 app.addEventListener("input",function(ev){var t=ev.target;if(t.type!=="range")return;var k=t.dataset.k,v=+t.value,pg=t.closest(".page");ST[k]=v;
 pg.querySelectorAll('[data-sv="'+k+'"]').forEach(function(e){e.textContent=v+(k==="tsz"?" pt":" %")});applyST(k);
+if(k==="vol"){var ov=app.querySelector("#vol-indicator");if(!ov){ov=document.createElement("div");ov.id="vol-indicator";ov.style.cssText="position:absolute;z-index:30;top:18%;left:50%;transform:translateX(-50%);width:150px;padding:12px 16px;border-radius:18px;background:var(--glass);backdrop-filter:blur(20px);color:var(--lb);text-align:center;font-size:14px;box-shadow:0 4px 20px rgba(0,0,0,.18)";app.appendChild(ov)}ov.innerHTML="Volumen · "+v+"%";clearTimeout(window._volHide);window._volHide=setTimeout(function(){ov.remove()},1200)}
 if(k==="lvl"){sb();var c=pg.querySelector("#bch");if(c)c.innerHTML=bchart();var f=pg.querySelector(".bfill");if(f){f.style.width=v+"%";f.style.background=gv("lowp",0)?"#ffd60a":v<20?"#ff3b30":"#34c759"}}});
-app.addEventListener("change",function(ev){var t=ev.target;if(t.type==="checkbox"&&t.dataset.k){ST[t.dataset.k]=t.checked?1:0;if(t.dataset.k==="h24"||t.dataset.k==="lowp"||t.dataset.k==="bold"){applyST("bold");refresh()}}});
+app.addEventListener("change",function(ev){var t=ev.target;if(t.type==="checkbox"&&t.dataset.k){ST[t.dataset.k]=t.checked?1:0;if(t.dataset.k==="h24"||t.dataset.k==="lowp"||t.dataset.k==="bold"||t.dataset.k==="wifi"||t.dataset.k==="btt"||t.dataset.k==="cel"){applyST("bold");refresh()}}});
 try{var sv=JSON.parse(localStorage.getItem("cfg_v2")||"null");if(sv){if(sv.S&&CAPS.indexOf(sv.S.cap)>-1)S=Object.assign({},D,sv.S);if(sv.ST)ST=sv.ST;AIR=!!sv.AIR}}catch(e){}
 if(ST.theme==null)ST.theme=DT;Object.keys(ST).forEach(applyST);
 function save(){try{localStorage.setItem("cfg_v2",JSON.stringify({S:S,ST:ST,AIR:AIR}))}catch(e){}}
